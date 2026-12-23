@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import AppLayout from "@/components/layout/AppLayout";
 import { useAuthStore } from "@/store/auth";
 import { roleLabel, roleColor, formatDate } from "@/lib/utils-app";
-import api from "@/lib/api";
+import api, { getApiErrorMessage } from "@/lib/api";
 import { User, UserRole } from "@/types";
 import { Loader2 } from "lucide-react";
 
@@ -40,8 +40,8 @@ export default function UsersPage() {
       await api.put("/users/" + userId + "/role", { role });
       toast.success("Role berhasil diubah");
       queryClient.invalidateQueries({ queryKey: ["users-all"] });
-    } catch (err: any) {
-      toast.error(err.response?.data?.message || "Gagal mengubah role");
+    } catch (err: unknown) {
+      toast.error(getApiErrorMessage(err, "Gagal mengubah role"));
     } finally { setUpdatingId(null); }
   };
 
@@ -55,8 +55,8 @@ export default function UsersPage() {
       await api.put("/users/" + userId + "/status", { status: newStatus });
       toast.success("User berhasil di" + (newStatus === "active" ? "aktifkan" : "nonaktifkan"));
       queryClient.invalidateQueries({ queryKey: ["users-all"] });
-    } catch (err: any) {
-      toast.error(err.response?.data?.message || "Gagal mengubah status");
+    } catch (err: unknown) {
+      toast.error(getApiErrorMessage(err, "Gagal mengubah status"));
     } finally { setUpdatingId(null); }
   };
 
