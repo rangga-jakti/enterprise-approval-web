@@ -14,7 +14,7 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Handle 401 — redirect ke login
+// Handle 401 - redirect ke login
 api.interceptors.response.use(
   (res) => res,
   (err) => {
@@ -26,5 +26,13 @@ api.interceptors.response.use(
     return Promise.reject(err);
   }
 );
+
+export function getApiErrorMessage(error: unknown, fallback: string): string {
+  if (axios.isAxiosError<{ message?: unknown }>(error)) {
+    const message = error.response?.data?.message;
+    if (typeof message === "string" && message) return message;
+  }
+  return fallback;
+}
 
 export default api;

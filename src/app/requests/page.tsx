@@ -148,7 +148,7 @@ export default function RequestsPage() {
 
         {debouncedSearch && (
           <p className="text-sm text-gray-500 mb-4">
-            {requests.length} hasil untuk "<span className="font-medium text-gray-700">{debouncedSearch}</span>"
+            {requests.length} hasil untuk &quot;<span className="font-medium text-gray-700">{debouncedSearch}</span>&quot;
           </p>
         )}
 

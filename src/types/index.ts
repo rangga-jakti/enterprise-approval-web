@@ -91,10 +91,11 @@ export interface DashboardSummary {
 }
 
 export interface DashboardData {
-  summary: DashboardSummary;
-  by_status: Record<RequestStatus, number>;
-  by_category: Record<RequestCategory, number>;
-  recent_requests: {
+  summary?: DashboardSummary;
+  total?: number;
+  by_status?: Partial<Record<RequestStatus, number>>;
+  by_category?: Partial<Record<RequestCategory, number>>;
+  recent_requests?: {
     id: number;
     title: string;
     status: RequestStatus;
@@ -102,7 +103,7 @@ export interface DashboardData {
     amount: number | null;
     created_at: string;
   }[];
-  top_requesters: {
+  top_requesters?: {
     full_name: string;
     department: string | null;
     total_requests: number;

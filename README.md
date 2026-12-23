@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Enterprise Approval Web
 
-## Getting Started
+Frontend for an enterprise approval workflow: employees submit requests,
+managers and finance review them in stages, and every action lands in an
+audit log. Built with Next.js 16, React 19, TypeScript, Tailwind CSS 4,
+shadcn/ui, TanStack Query, Zustand, React Hook Form, and Zod.
 
-First, run the development server:
+## Features
+
+- Login and registration with token based auth
+- Dashboard with request summary by status and category
+- Request list and detail, with categories: procurement, travel,
+  reimbursement, budget, and other
+- Staged approval flow: draft, submitted, manager review, finance review,
+  approved, rejected, cancelled
+- Role based approval rights for admin, manager, finance, and employee
+- User management and audit log views
+- Export of request lists to CSV and print ready PDF
+
+## Getting started
+
+Requirements: Node.js 20 or newer.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The app talks to a separate backend API. Set the base URL with an
+environment variable, otherwise it defaults to
+`http://localhost:5000/api/v1`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+NEXT_PUBLIC_API_URL=http://localhost:5000/api/v1 npm run dev
+```
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+| `npm test` | Run unit tests for the approval helpers |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project layout
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```text
+src/
+  app/         Routes: dashboard, requests, users, audit-logs, login, register
+  components/  UI components
+  hooks/       React hooks
+  lib/         API client, formatting and approval helpers, CSV/PDF export
+  store/       Zustand auth store
+  types/       Shared TypeScript types
+```
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT. See [LICENSE](LICENSE).

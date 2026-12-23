@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
 import { Building2, Loader2, AlertCircle } from "lucide-react";
-import api from "@/lib/api";
+import api, { getApiErrorMessage } from "@/lib/api";
 import { useAuthStore } from "@/store/auth";
 
 const schema = z.object({
@@ -36,8 +36,8 @@ export default function LoginPage() {
       setAuth(user, access_token);
       toast.success(`Selamat datang, ${user.full_name}!`);
       router.push("/dashboard");
-    } catch (err: any) {
-      const msg = err.response?.data?.message || "Login gagal";
+    } catch (err: unknown) {
+      const msg = getApiErrorMessage(err, "Login gagal");
       // Deteksi akun nonaktif
       if (msg.toLowerCase().includes("inactive")) {
         setErrorMsg("Akun Anda telah dinonaktifkan. Silakan hubungi tim IT untuk informasi lebih lanjut.");

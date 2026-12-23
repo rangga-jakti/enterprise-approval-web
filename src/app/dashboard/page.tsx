@@ -7,7 +7,7 @@ import AppLayout from "@/components/layout/AppLayout";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { formatCurrency, formatDate } from "@/lib/utils-app";
 import api from "@/lib/api";
-import { DashboardData } from "@/types";
+import { DashboardData, RequestStatus } from "@/types";
 import {
   FileText, Clock, CheckCircle, XCircle, Users, TrendingUp
 } from "lucide-react";
@@ -92,19 +92,19 @@ export default function DashboardPage() {
           <div className="grid grid-cols-3 gap-6 mb-8">
             <StatCard
               label="Total Pengajuan Saya"
-              value={(data as any).total ?? 0}
+              value={data.total ?? 0}
               icon={<FileText className="w-5 h-5 text-blue-600" />}
               color="bg-blue-50"
             />
             <StatCard
               label="Disetujui"
-              value={(data as any).by_status?.approved ?? 0}
+              value={data.by_status?.approved ?? 0}
               icon={<CheckCircle className="w-5 h-5 text-green-600" />}
               color="bg-green-50"
             />
             <StatCard
               label="Ditolak"
-              value={(data as any).by_status?.rejected ?? 0}
+              value={data.by_status?.rejected ?? 0}
               icon={<XCircle className="w-5 h-5 text-red-600" />}
               color="bg-red-50"
             />
@@ -162,10 +162,10 @@ export default function DashboardPage() {
               <>
                 <h2 className="text-base font-semibold text-gray-900 mb-4">Status Pengajuan</h2>
                 <div className="space-y-2">
-                  {data && Object.entries((data as any).by_status ?? {}).map(([status, count]) => (
+                  {data && Object.entries(data.by_status ?? {}).map(([status, count]) => (
                     <div key={status} className="flex items-center justify-between">
-                      <StatusBadge status={status as any} />
-                      <span className="text-sm font-medium">{count as number}</span>
+                      <StatusBadge status={status as RequestStatus} />
+                      <span className="text-sm font-medium">{count}</span>
                     </div>
                   ))}
                 </div>
