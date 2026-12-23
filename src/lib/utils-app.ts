@@ -1,4 +1,4 @@
-import { RequestStatus, RequestCategory, UserRole } from "@/types";
+import type { RequestStatus, RequestCategory, UserRole } from "@/types";
 
 export const statusLabel: Record<RequestStatus, string> = {
   draft: "Draft",
@@ -43,7 +43,7 @@ export const roleColor: Record<UserRole, string> = {
 };
 
 export function formatCurrency(amount: number | null): string {
-  if (!amount) return "-";
+  if (amount === null) return "-";
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
     currency: "IDR",
