@@ -27,4 +27,12 @@ api.interceptors.response.use(
   }
 );
 
+export function getApiErrorMessage(error: unknown, fallback: string): string {
+  if (axios.isAxiosError<{ message?: unknown }>(error)) {
+    const message = error.response?.data?.message;
+    if (typeof message === "string" && message) return message;
+  }
+  return fallback;
+}
+
 export default api;
