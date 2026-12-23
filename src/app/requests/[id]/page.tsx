@@ -9,7 +9,7 @@ import AppLayout from "@/components/layout/AppLayout";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { useAuthStore } from "@/store/auth";
 import { formatCurrency, formatDate, categoryLabel, canApprove } from "@/lib/utils-app";
-import api from "@/lib/api";
+import api, { getApiErrorMessage } from "@/lib/api";
 import { Request, Approval } from "@/types";
 import {
   ArrowLeft, CheckCircle, XCircle, Send, Trash2, Loader2
@@ -52,8 +52,8 @@ export default function RequestDetailPage() {
       await api.post(`/requests/${id}/submit`);
       toast.success("Pengajuan berhasil disubmit!");
       refresh();
-    } catch (err: any) {
-      toast.error(err.response?.data?.message || "Gagal submit");
+    } catch (err: unknown) {
+      toast.error(getApiErrorMessage(err, "Gagal submit"));
     } finally {
       setActionLoading(null);
     }
@@ -66,8 +66,8 @@ export default function RequestDetailPage() {
       toast.success("Pengajuan disetujui!");
       setComment("");
       refresh();
-    } catch (err: any) {
-      toast.error(err.response?.data?.message || "Gagal approve");
+    } catch (err: unknown) {
+      toast.error(getApiErrorMessage(err, "Gagal approve"));
     } finally {
       setActionLoading(null);
     }
@@ -81,8 +81,8 @@ export default function RequestDetailPage() {
       setComment("");
       setShowRejectModal(false);
       refresh();
-    } catch (err: any) {
-      toast.error(err.response?.data?.message || "Gagal reject");
+    } catch (err: unknown) {
+      toast.error(getApiErrorMessage(err, "Gagal reject"));
     } finally {
       setActionLoading(null);
     }
@@ -95,8 +95,8 @@ export default function RequestDetailPage() {
       await api.delete(`/requests/${id}`);
       toast.success("Pengajuan dibatalkan");
       router.push("/requests");
-    } catch (err: any) {
-      toast.error(err.response?.data?.message || "Gagal cancel");
+    } catch (err: unknown) {
+      toast.error(getApiErrorMessage(err, "Gagal cancel"));
     } finally {
       setActionLoading(null);
     }
@@ -205,7 +205,7 @@ export default function RequestDetailPage() {
                           {a.approver?.full_name} {a.action === "approve" ? "menyetujui" : "menolak"}
                           <span className="text-gray-500 font-normal"> · {a.stage} stage</span>
                         </p>
-                        {a.comment && <p className="text-sm text-gray-600 mt-1">"{a.comment}"</p>}
+                        {a.comment && <p className="text-sm text-gray-600 mt-1">&quot;{a.comment}&quot;</p>}
                         <p className="text-xs text-gray-400 mt-1">{formatDate(a.created_at)}</p>
                       </div>
                     </div>
