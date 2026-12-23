@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { Loader2, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import AppLayout from "@/components/layout/AppLayout";
-import api from "@/lib/api";
+import api, { getApiErrorMessage } from "@/lib/api";
 
 const schema = z.object({
   title: z.string().min(5, "Judul minimal 5 karakter"),
@@ -40,8 +40,8 @@ export default function NewRequestPage() {
       const res = await api.post("/requests", payload);
       toast.success("Pengajuan berhasil dibuat!");
       router.push(`/requests/${res.data.data.id}`);
-    } catch (err: any) {
-      toast.error(err.response?.data?.message || "Gagal membuat pengajuan");
+    } catch (err: unknown) {
+      toast.error(getApiErrorMessage(err, "Gagal membuat pengajuan"));
     } finally {
       setLoading(false);
     }
