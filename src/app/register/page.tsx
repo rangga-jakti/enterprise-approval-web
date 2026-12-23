@@ -8,7 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
 import { Building2, Loader2 } from "lucide-react";
-import api from "@/lib/api";
+import api, { getApiErrorMessage } from "@/lib/api";
 
 const schema = z.object({
   full_name: z.string().min(2, "Nama minimal 2 karakter"),
@@ -35,8 +35,8 @@ export default function RegisterPage() {
       await api.post("/auth/register", data);
       toast.success("Akun berhasil dibuat! Silakan login.");
       router.push("/login");
-    } catch (err: any) {
-      toast.error(err.response?.data?.message || "Registrasi gagal");
+    } catch (err: unknown) {
+      toast.error(getApiErrorMessage(err, "Registrasi gagal"));
     } finally {
       setLoading(false);
     }
